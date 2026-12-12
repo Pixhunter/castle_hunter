@@ -1,0 +1,22 @@
+# Datasets (large raw data, not versioned)
+datasets/*
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Node / editors
+node_modules/
+.vscode/
+.idea/
+
+# PyInstaller (Windows exe)
+build/
+dist/
+windows/*

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="56" viewBox="0 0 360 56" role="img" aria-label="Castle Hunter">
+  <style>
+    .ink { stroke: #1C1C1C; } .txt { fill: #1C1C1C; }
+    @media (prefers-color-scheme: dark) { .ink { stroke: #F0F0F0; } .txt { fill: #F0F0F0; } }
+  </style>
+  <g transform="translate(6 8) scale(1.6)" class="ink" fill="none" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M3 21V9l3 2V6l3 2V4h6v4l3-2v5l3-2v12z"/>
+    <path d="M10 21v-4a2 2 0 0 1 4 0v4"/>
+  </g>
+  <text x="58" y="38" font-family="'Space Grotesk', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.3" class="txt">Castle Hunter</text>
+</svg>

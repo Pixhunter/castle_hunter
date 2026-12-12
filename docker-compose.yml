@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    platform: linux/amd64   # no official arm64 image; runs via emulation on Apple Silicon
+    container_name: castle_hunter_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-castle_hunter}
+      POSTGRES_USER: ${POSTGRES_USER:-castle}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-castle}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-castle} -d ${POSTGRES_DB:-castle_hunter}"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:

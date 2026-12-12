@@ -1,0 +1,158 @@
+# Unified table loaded from all files in datasets/ (one row per source record).
+# "from" = which column of the source file fills it.
+
+table: sites
+description: Historical places (castles, caves, ruins, bridges, archaeological sites...) from all sources.
+
+columns:
+  - name: id
+    type: bigserial
+    description: Internal row ID.
+
+  - name: source
+    type: text
+    description: Source name (merimee, cavites, cavites_shp, paris_archeo, wikidata, osm).
+
+  - name: source_id
+    type: text
+    description: Record ID inside its source.
+    from:
+      merimee: reference
+      cavites: numcavite
+      cavites_shp: identifian
+      paris_archeo: identifiant
+      wikidata: item
+      osm: osm_type + '/' + osm_id
+
+  - name: name
+    type: text
+    description: Name of the place.
+    from:
+      merimee: titre_editorial_de_la_notice
+      cavites: nomcavite
+      cavites_shp: nom_cavite
+      paris_archeo: adresse
+      wikidata: itemlabel
+      osm: name
+
+  - name: type
+    type: text
+    description: Kind of object (castle, cave, bridge, quarry, excavation...), as given by the source.
+    from:
+      merimee: denomination_de_l_edifice
+      cavites: naturecavite, typecavite
+      cavites_shp: type_cavit
+      paris_archeo: nature_de_l_operation
+      wikidata: typelabel
+      osm: historic, castle_type, natural, building
+
+  - name: geom
+    type: geometry(Point, 4326)
+    description: Location in WGS84 (lon/lat).
+    from:
+      merimee: coordonnees_au_format_wgs84 (lat,lon)
+      cavites: xouvl2e, youvl2e (Lambert II étendu → WGS84)
+      cavites_shp: shape (Lambert-93 → WGS84)
+      paris_archeo: geo_point_2d (lat, lon)
+      wikidata: coord (POINT lon lat)
+      osm: lat, lon
+
+  - name: start_century
+    type: int
+    description: Century when built / first known (e.g. 13 = 13th century).
+    from:
+      merimee: siecle_de_la_campagne_principale_de_construction
+      paris_archeo: first period = Oui (prehistoire … epoque_contemporaine)
+      wikidata: inception
+      osm: start_date
+
+  - name: start_year
+    type: int
+    description: Exact start year, when known.
+    from:
+      merimee: datation_de_l_edifice
+      wikidata: inception
+      osm: start_date
+
+  - name: other_centuries
+    type: text
+    description: Later building / change phases.
+    from:
+      merimee: siecle_de_campagne_secondaire_de_construction
+
+  - name: end_year
+    type: int
+    description: Year destroyed / ended, when known.
+    from:
+      wikidata: dissolved
+      osm: end_date
+
+  - name: status_today
+    type: text
+    description: Current state (existing, ruins, abandoned, destroyed, buried, unknown).
+    from:
+      merimee: etat_de_conservation, statut_juridique_de_l_edifice
+      cavites: statut
+      cavites_shp: statut_cav
+      paris_archeo: "buried"
+      osm: ruins / historic=ruins
+
+  - name: history
+    type: text
+    description: Historical description.
+    from:
+      merimee: historique, description_de_l_edifice
+      cavites: commentaires
+      cavites_shp: commentair
+      paris_archeo: synthese
+      osm: description, inscription
+
+  - name: commune
+    type: text
+    description: Commune name.
+    from:
+      merimee: commune_forme_index
+      cavites_shp: commune_ac
+      paris_archeo: commune
+      osm: addr:city
+
+  - name: insee
+    type: text
+    description: INSEE commune code.
+    from:
+      merimee: code_insee
+      cavites: numinsee
+      cavites_shp: code_insee
+
+  - name: merimee_ref
+    type: text
+    description: Mérimée ID (PA…/IA…), used to link sources.
+    from:
+      merimee: reference
+      wikidata: merimee
+      osm: ref:mhs
+
+  - name: wikidata_id
+    type: text
+    description: Wikidata ID (Q…), used to link sources.
+    from:
+      wikidata: item
+      osm: wikidata
+
+  - name: author
+    type: text
+    description: Who described / excavated it.
+    from:
+      merimee: nom_du_redacteur
+      cavites: auteurdescription
+      cavites_shp: auteur_des
+      paris_archeo: responsable_de_l_operation
+      osm: source
+
+  - name: source_file
+    type: text
+    description: File in datasets/ the row came from.
+
+  - name: category
+    type: text
+    description: Type group used by the map (castles, caves, churches...). Filled by backend/server.py.

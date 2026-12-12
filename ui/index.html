@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Castle Hunter</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l3 2V6l3 2V4h6v4l3-2v5l3-2v12z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg>
+      <h1>Castle Hunter</h1>
+    </div>
+
+    <!-- Region menu -->
+    <div class="menu-wrap">
+      <button id="regionBtn" class="menu-btn" aria-haspopup="true" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Region: <b id="regionLabel">All France</b>
+      </button>
+      <div id="regionMenu" class="menu" hidden>
+        <div class="menu-title">Region</div>
+        <div id="regionList"></div>
+        <button id="drawBtn" class="draw-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z" stroke-dasharray="3 3"/></svg>
+          Draw area on map
+        </button>
+      </div>
+    </div>
+
+    <!-- Types menu -->
+    <div class="menu-wrap">
+      <button id="typesBtn" class="menu-btn" aria-haspopup="true" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Types: <b id="typesLabel">All</b>
+      </button>
+      <div id="typesMenu" class="menu menu-wide" hidden>
+        <div class="menu-title"><span>Types</span><span class="menu-actions"><button id="typesAll" class="link-btn">Select all</button><button id="typesNone" class="link-btn">Unselect all</button></span></div>
+        <div id="typesList"></div>
+      </div>
+    </div>
+
+    <!-- Birthday range -->
+    <div class="years" role="group" aria-label="Birthday range">
+      <span class="years-label">Birthday</span>
+      <label class="sr-only" for="yearFrom">From year</label>
+      <input id="yearFrom" type="number" placeholder="from" step="1">
+      <span aria-hidden="true">–</span>
+      <label class="sr-only" for="yearTo">To year</label>
+      <input id="yearTo" type="number" placeholder="to" step="1">
+      <button id="yearsClear" class="years-clear" aria-label="Clear birthday range" hidden>×</button>
+    </div>
+
+    <!-- SQL -->
+    <form id="sqlForm" class="sql">
+      <label for="sqlInput">SQL</label>
+      <input id="sqlInput" autocomplete="off" spellcheck="false"
+             value="SELECT id, source, name, type, start_century FROM sites WHERE type ILIKE '%castle%'">
+      <button type="submit">Run</button>
+    </form>
+
+    <!-- Light / dark theme -->
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark theme" title="Dark theme">
+      <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <div id="map"></div>
+
+    <section id="results" class="results" hidden>
+      <div class="results-head">
+        <b>Query result</b>
+        <span id="resultsInfo"></span>
+        <button id="resultsClose" aria-label="Close results">×</button>
+      </div>
+      <div class="results-body"><table id="resultsTable"></table></div>
+    </section>
+
+    <div id="legend" class="legend"></div>
+  </main>
+
+  <footer>Made by pix.hunter</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
